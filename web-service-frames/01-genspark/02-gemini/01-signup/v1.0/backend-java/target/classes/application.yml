@@ -1,0 +1,25 @@
+spring:
+    datasource:
+        url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/aurora}
+        username: ${SPRING_DATASOURCE_USERNAME:postgres}
+        password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        properties:
+            hibernate:
+                format_sql : true
+
+    server:
+        port: 8080
+
+    app:
+        frontend-url: ${APP_FRONTEND_URL:http://localhost:5173}
+        mail:
+            from: ${APP_MAIL_FROM:no-reply@aurora.local}
+        verification:
+            ttl-minutes: 30
+        jwt:
+            secret: ${APP_JWT_SECRET:change-this-to-at-least-32-chars-secret-key}
+            access-ttl-seconds: 900
+            refresh-ttl-days: 14
