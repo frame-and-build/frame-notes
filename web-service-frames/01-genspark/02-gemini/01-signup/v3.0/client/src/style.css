@@ -1,0 +1,301 @@
+/* ============================================================
+   회원가입 페이지 — "서식(公文書)" 디자인
+   종이 서식을 화면으로 옮긴 컨셉: 모눈 종이 위 대장지, 복선,
+   번호 매겨진 항목, 도장으로 찍히는 접수 확인.
+   ============================================================ */
+
+:root {
+  --paper: #ECE9E1;        /* 모눈 종이 배경 */
+  --card: #FDFCF9;         /* 대장지 카드 */
+  --ink: #233240;          /* 먹색 잉크 */
+  --ink-soft: #61707C;     /* 연한 잉크 */
+  --rule: #D6D1C4;         /* 복선 */
+  --blue: #1D5B8F;         /* 서식 파랑 */
+  --red: #BC3A2B;          /* 날인 red */
+  --red-deep: #8F2A1F;
+  --ok: #2E7D4F;
+  --amber: #C77D1E;
+  --font-display: "Gowun Batang", "Noto Serif KR", serif;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(35, 50, 64, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 50, 64, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 48px 16px;
+  line-height: 1.5;
+}
+
+/* ---------- 대장지 카드 ---------- */
+.sheet {
+  width: 100%;
+  max-width: 600px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 24px 48px -32px rgba(35, 50, 64, 0.4);
+  padding: 42px 46px 36px;
+}
+
+.sheet__head {
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.sheet__head h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 8px;
+}
+
+.lead {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------- 항목 블록 ---------- */
+.block + .block { margin-top: 30px; }
+
+.block__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
+.block__num {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- 입력 필드 ---------- */
+.field { margin-bottom: 16px; }
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.req::after,
+.req-inline { font-style: normal; color: var(--red); }
+.req::after { content: " *"; }
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: #FFFFFF;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input::placeholder { color: #B4AFA2; }
+
+input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(29, 91, 143, 0.15);
+}
+
+.field.ok input { border-color: var(--ok); }
+.field.has-error input {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(188, 58, 43, 0.12);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 5px;
+}
+
+.error {
+  display: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--red);
+  margin-top: 5px;
+}
+
+.field.has-error .error,
+.error.on { display: block; }
+
+/* 비밀번호 강도 */
+.strength {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.strength i {
+  flex: 1;
+  height: 4px;
+  background: var(--rule);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.strength[data-level="1"] i:nth-child(1) { background: var(--red); }
+.strength[data-level="2"] i:nth-child(-n + 2) { background: var(--amber); }
+.strength[data-level="3"] i { background: var(--ok); }
+
+.strength-label {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  min-height: 15px;
+}
+
+/* ---------- 약관 동의 ---------- */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 2px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.check:hover { color: var(--blue); }
+
+.check input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.agree-all {
+  font-weight: 700;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--rule);
+  margin-bottom: 4px;
+}
+
+/* ---------- 제출 버튼: 날인 ---------- */
+.stamp-btn {
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #FDFCF9;
+  background: var(--red);
+  border: 1px solid var(--red-deep);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.stamp-btn:hover { background: #A83326; }
+.stamp-btn:active { transform: scale(0.98); }
+.stamp-btn:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.foot {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 18px;
+}
+
+.foot a { color: var(--blue); font-weight: 600; }
+
+/* ---------- 접수 완료(도장) ---------- */
+.done {
+  text-align: center;
+  padding: 28px 0 12px;
+}
+
+.seal {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 22px;
+  border: 6px double var(--red);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  transform: rotate(-12deg);
+  animation: thump 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes thump {
+  from { transform: rotate(-12deg) scale(2.4); opacity: 0; }
+  to   { transform: rotate(-12deg) scale(1);   opacity: 1; }
+}
+
+.done h2 {
+  font-family: var(--font-display);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.done p { font-size: 14px; }
+.done .hint { margin-top: 8px; }
+.done #doneEmail { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+
+/* ---------- 반응형 / 접근성 ---------- */
+@media (max-width: 520px) {
+  body { padding: 24px 12px; }
+  .sheet { padding: 30px 22px 28px; }
+  .sheet__head h1 { font-size: 27px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
