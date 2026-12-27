@@ -1,0 +1,764 @@
+/* ==========================================================================
+   현상소 24 — 멤버십 가입 (분할 레이아웃)
+   왼쪽: 필름 프레임처럼 자른 흑백 사진 · 오른쪽: 암실 톤의 가입 폼
+   ========================================================================== */
+
+:root {
+  /* ── color ───────────────────────────────────────────── */
+  --ink: #0d0e0d;                    /* 암실 바탕 */
+  --ink-raise: #161816;
+  --paper: #f2efe6;                  /* 인화지 화이트 */
+  --paper-74: rgba(242, 239, 230, 0.74);
+  --paper-62: rgba(242, 239, 230, 0.62);
+  --paper-42: rgba(242, 239, 230, 0.42);
+  --rule: rgba(242, 239, 230, 0.14);
+  --rule-strong: rgba(242, 239, 230, 0.32);
+  --safelight: #f0402a;              /* 암실 세이프라이트 레드 */
+  --safelight-hi: #ff5738;
+  --safelight-text: #ff6a52;         /* 어두운 바탕 위 텍스트용 */
+  --safelight-ink: #180b07;          /* 레드 버튼 위 텍스트 */
+
+  --plate-paper: #f4f2ea;
+  --plate-ink: #111310;
+  --plate-soft: rgba(17, 19, 16, 0.7);
+  --plate-mark: rgba(17, 19, 16, 0.44);
+
+  /* ── type ────────────────────────────────────────────── */
+  --font-display: "Black Han Sans", "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --font-ui: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* ── space / motion ──────────────────────────────────── */
+  --pad-x: clamp(22px, 4.2vw, 62px);
+  --rail-w: 44px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ── reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--safelight);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+::selection { background: var(--safelight); color: #fff; }
+
+/* 공통 타이포 요소 */
+.eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--safelight-text);
+}
+
+/* ── split ─────────────────────────────────────────────── */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ══════════════════════════════════════════════════════════
+   LEFT — 필름 프레임
+   ══════════════════════════════════════════════════════════ */
+.plate {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--plate-paper);
+  color: var(--plate-ink);
+}
+
+.plate__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  filter: grayscale(1) contrast(1.05) brightness(1.02);
+  transform: scale(1.07);
+  animation: plate-in 1.8s var(--ease) forwards;
+}
+
+@keyframes plate-in {
+  to { transform: scale(1); }
+}
+
+/* 위·아래를 인화지 색으로 눌러 글자가 앉을 자리를 만든다 */
+.plate__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgba(244, 242, 234, 0.96) 0%,
+      rgba(244, 242, 234, 0.74) 12%,
+      rgba(244, 242, 234, 0.0) 34%),
+    linear-gradient(0deg,
+      rgba(244, 242, 234, 0.98) 0%,
+      rgba(244, 242, 234, 0.86) 16%,
+      rgba(244, 242, 234, 0.0) 50%);
+}
+
+.plate__top {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: var(--rail-w);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(20px, 2.8vw, 36px) var(--pad-x);
+}
+
+.logotype {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  color: var(--plate-ink);
+}
+
+.logotype__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--safelight);
+  box-shadow: 0 0 0 3px rgba(240, 64, 42, 0.16);
+}
+
+.plate__meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--plate-mark);
+  white-space: nowrap;
+}
+
+.plate__copy {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: calc(var(--rail-w) + 56px);
+  bottom: 0;
+  padding: 0 var(--pad-x) clamp(28px, 4vw, 54px);
+}
+
+.plate__copy > * {
+  animation: rise 0.9s var(--ease) both;
+}
+.plate__copy > .eyebrow { animation-delay: 0.15s; }
+.plate__title            { animation-delay: 0.24s; }
+.plate__lede             { animation-delay: 0.34s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+.plate .eyebrow {
+  color: #b32714;
+  margin-bottom: 16px;
+}
+
+.plate__title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.55vw, 52px);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  color: var(--plate-ink);
+  text-wrap: balance;
+}
+
+.plate__lede {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--plate-soft);
+  word-break: keep-all;
+}
+
+/* 필름 가장자리 코드 — 세로로 눕힌 모노 문자 */
+.plate__edge {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--rail-w) + 16px);
+  bottom: clamp(32px, 4vw, 58px);
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  color: var(--plate-mark);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* 펄프레이트 레일: 사진 오른쪽을 물고 있는 필름 여백 */
+.filmrail {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  width: var(--rail-w);
+  height: 100%;
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='36'%3E%3Crect width='44' height='36' fill='%230d0e0d'/%3E%3Crect x='11' y='6' width='22' height='24' rx='4' fill='%23f4f2ea'/%3E%3C/svg%3E");
+  background-size: 44px 36px;
+  background-repeat: repeat-y;
+  box-shadow: inset 1px 0 0 rgba(242, 239, 230, 0.07);
+}
+
+/* 셔터 플래시 — 가입 완료 순간 왼쪽 프레임이 번쩍인다 */
+.shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #fffdf6;
+  opacity: 0;
+  pointer-events: none;
+}
+.shutter.is-fired {
+  animation: shutter 760ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes shutter {
+  0%   { opacity: 0; }
+  9%   { opacity: 0.94; }
+  22%  { opacity: 0.08; }
+  34%  { opacity: 0.5; }
+  100% { opacity: 0; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RIGHT — 가입 폼 (암실)
+   ══════════════════════════════════════════════════════════ */
+.desk {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--pad-x) 64px;
+}
+
+.desk__inner {
+  width: 100%;
+  max-width: 452px;
+}
+
+/* 프레임 카운터: 유효한 항목 수를 필름 프레임 수처럼 읽는다 */
+.counter {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 22px 0 16px;
+  background: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--paper-62);
+}
+.counter__label { color: var(--paper-42); }
+.counter__num {
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+.counter__track {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.counter__track span {
+  width: 22px;
+  height: 3px;
+  background: var(--rule);
+  transition: background-color 0.3s var(--ease);
+}
+.counter__track span.is-on { background: var(--safelight); }
+
+/* ── 폼 헤더 ──────────────────────────────────────────── */
+.desk__head { padding-top: 40px; }
+
+.desk__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 2.9vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.desk__alt {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--paper-62);
+}
+
+.link {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--safelight);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.16s var(--ease);
+}
+.link:hover { color: var(--safelight-hi); }
+
+/* 소셜 로그인 */
+.sso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 28px;
+}
+.sso__btn {
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--paper-74);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.sso__btn:hover {
+  border-color: var(--rule-strong);
+  background: rgba(242, 239, 230, 0.045);
+  color: var(--paper);
+}
+.sso__btn:active { background: rgba(242, 239, 230, 0.09); }
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 24px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--paper-42);
+  white-space: nowrap;
+}
+.rule::before,
+.rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ── 폼 ───────────────────────────────────────────────── */
+.form { display: grid; gap: 14px; }
+
+.field { display: grid; gap: 4px; }
+
+.field__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--paper-74);
+}
+
+.field__num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--paper-42);
+  font-variant-numeric: tabular-nums;
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(242, 239, 230, 0.24);
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.field__control:hover { border-bottom-color: rgba(242, 239, 230, 0.4); }
+.field__control:focus-within {
+  border-bottom-color: var(--safelight);
+  box-shadow: 0 2px 0 0 var(--safelight);
+}
+
+.field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 16px;
+  color: var(--paper);
+  caret-color: var(--safelight);
+  outline: none;
+}
+.field__input::placeholder { color: rgba(242, 239, 230, 0.3); }
+.field__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--paper);
+  -webkit-box-shadow: 0 0 0 1000px var(--ink) inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* 오류 */
+.field__msg {
+  min-height: 18px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--safelight-text);
+  word-break: keep-all;
+}
+.field.is-invalid .field__control { border-bottom-color: var(--safelight); }
+
+/* 비밀번호 보기 토글 */
+.pw-toggle {
+  flex: 0 0 auto;
+  padding: 6px 0 6px 4px;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--paper-42);
+  cursor: pointer;
+  transition: color 0.16s var(--ease);
+}
+.pw-toggle:hover { color: var(--paper); }
+
+/* 비밀번호 규칙 — 충족되면 다이아몬드가 세이프라이트로 켜진다 */
+.pw-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pw-rules li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--paper-42);
+  transition: color 0.2s var(--ease);
+}
+.pw-rules li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.pw-rules li.is-on { color: var(--paper-74); }
+.pw-rules li.is-on::before {
+  background: var(--safelight);
+  border-color: var(--safelight);
+  transform: rotate(45deg) scale(1.08);
+}
+
+/* 동의 체크박스 */
+.check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 6px 0 2px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--paper-74);
+  cursor: pointer;
+  word-break: keep-all;
+}
+.check input {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.check__box {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 1px;
+  transition: border-color 0.16s var(--ease);
+}
+.check__box::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--safelight);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.18s var(--ease);
+}
+.check:hover .check__box { border-color: var(--paper-62); }
+.check input:checked + .check__box { border-color: var(--safelight); }
+.check input:checked + .check__box::after { transform: rotate(45deg) scale(1); }
+.check input:focus-visible + .check__box {
+  outline: 2px solid var(--safelight);
+  outline-offset: 3px;
+}
+
+.field--check { gap: 0; }
+.field--check.is-invalid .check__box { border-color: var(--safelight); }
+
+/* 피드백 + 제출 */
+.form__feedback {
+  min-height: 19px;
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--paper-62);
+  word-break: keep-all;
+}
+.form__feedback.is-error { color: var(--safelight-text); }
+
+.submit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--safelight);
+  color: var(--safelight-ink);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+.submit:hover { background: var(--safelight-hi); }
+.submit:active { transform: translateY(1px); }
+.submit:disabled {
+  background: #9c2a19;
+  color: rgba(255, 248, 240, 0.82);
+  cursor: progress;
+  transform: none;
+}
+.submit__spinner {
+  display: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 248, 240, 0.28);
+  border-top-color: #fff8f0;
+  border-radius: 50%;
+  animation: spin 0.8s steps(8, end) infinite;
+}
+.submit.is-loading .submit__spinner { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── 가입 완료: 접수증 ─────────────────────────────────── */
+.ticket { padding-top: 44px; animation: rise 0.7s var(--ease) both; }
+
+.ticket__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.ticket__lede {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--paper-62);
+  word-break: keep-all;
+}
+
+.ticket__rows {
+  margin: 30px 0 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.ticket__rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ticket__rows dt {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--paper-42);
+}
+.ticket__rows dd {
+  margin: 0;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ticket__rows dd.is-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.ticket__barcode {
+  height: 42px;
+  margin: 26px 0 0;
+  opacity: 0.5;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--paper) 0 2px, transparent 2px 5px,
+      var(--paper) 5px 6px, transparent 6px 11px,
+      var(--paper) 11px 14px, transparent 14px 16px,
+      var(--paper) 16px 17px, transparent 17px 21px);
+  mask-image: linear-gradient(90deg, #000 0 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0 88%, transparent 100%);
+}
+
+.ticket__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 26px;
+}
+
+.ghost {
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+.ghost:hover { border-color: var(--paper-62); background: rgba(242, 239, 230, 0.05); }
+
+.ticket__demo {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--paper-42);
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 1040px) {
+  .split { grid-template-columns: 1fr; }
+
+  .plate {
+    position: relative;
+    height: min(48vh, 430px);
+    min-height: 320px;
+    height: min(48svh, 430px);
+  }
+  .filmrail { display: none; }
+  .plate__top { right: 0; }
+  .plate__copy { right: 0; padding-bottom: 24px; }
+  .plate__title { font-size: clamp(26px, 5.4vw, 38px); margin-bottom: 0; }
+  .plate__title br { display: none; }
+  .plate__lede { display: none; }
+  .plate__edge { display: none; }
+  .plate__photo { object-position: 50% 34%; }
+
+  .desk { padding-bottom: 52px; }
+  .counter {
+    position: static;
+    margin: 0;
+    padding: 20px 0 16px;
+    border-bottom: 0;
+  }
+  .desk__head { padding-top: 18px; }
+}
+
+@media (max-width: 420px) {
+  .sso { grid-template-columns: 1fr; }
+  .plate { min-height: 280px; }
+  .plate__meta { display: none; }
+}
+
+/* ── reduced motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .plate__photo { transform: none; }
+  .submit__spinner { animation: none; }
+}

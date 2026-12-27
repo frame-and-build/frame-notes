@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>현상소 24 — 멤버십 가입</title>
+  <meta name="description" content="필름 현상소 24의 멤버십 가입 페이지. 왼쪽 사진, 오른쪽 가입 폼으로 나뉜 화면.">
+  <meta name="theme-color" content="#0d0e0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0e0d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f0402a'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="split">
+
+    <!-- ── 왼쪽: 필름 프레임에 물린 흑백 사진 ─────────────────── -->
+    <section class="plate" aria-label="현상소 24 소개">
+      <img
+        class="plate__photo"
+        src="assets/film-window.webp"
+        alt="유리창 너머로 흐릿하게 비치는 사람의 모습"
+        width="900" height="1340" fetchpriority="high">
+      <div class="plate__veil" aria-hidden="true"></div>
+
+      <header class="plate__top">
+        <a class="logotype" href="#" aria-label="현상소 24 홈">
+          <span class="logotype__dot" aria-hidden="true"></span>현상소 24
+        </a>
+        <span class="plate__meta">FILM LAB · SEOUL</span>
+      </header>
+
+      <div class="plate__copy">
+        <p class="eyebrow">MEMBERSHIP — 2026</p>
+        <h1 class="plate__title">당신의 필름을 <br>기다리는 암실이 <br>있습니다.</h1>
+        <p class="plate__lede">가입하면 첫 현상 1롤이 무료, 매달 스캔 크레딧 12장이 따라옵니다.</p>
+      </div>
+
+      <p class="plate__edge" aria-hidden="true">HYEONSANGSO 24 · 5063 · FRAME 24A ▸</p>
+      <div class="filmrail" aria-hidden="true"></div>
+      <div class="shutter" id="shutter" aria-hidden="true"></div>
+    </section>
+
+    <!-- ── 오른쪽: 가입 폼 ───────────────────────────────────── -->
+    <section class="desk" aria-labelledby="formTitle">
+      <div class="desk__inner">
+
+        <!-- 필름 카운터: 유효한 항목 수 = 채워진 프레임 수 -->
+        <div class="counter">
+          <span class="counter__label">FRAME</span>
+          <span class="counter__num" aria-hidden="true"><span id="frameNow">00</span>/04</span>
+          <div class="counter__track" id="frameTrack" role="progressbar"
+               aria-label="가입 진행도" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- ① 가입 폼 -->
+        <div id="formWrap">
+          <header class="desk__head">
+            <p class="eyebrow">JOIN THE LAB</p>
+            <h2 class="desk__title" id="formTitle">멤버십 가입</h2>
+            <p class="desk__alt">이미 회원이신가요? <a class="link" href="#">로그인</a></p>
+          </header>
+
+          <div class="sso">
+            <button class="sso__btn" type="button" data-provider="google">Google 계정으로 계속</button>
+            <button class="sso__btn" type="button" data-provider="kakao">카카오 계정으로 계속</button>
+          </div>
+
+          <div class="rule"><span>또는 이메일로 가입</span></div>
+
+          <form class="form" id="signupForm" novalidate>
+            <!-- 이름 -->
+            <div class="field" data-field="name">
+              <label class="field__label" for="name">
+                <span>이름</span><span class="field__num" aria-hidden="true">01</span>
+              </label>
+              <div class="field__control">
+                <input class="field__input" id="name" name="name" type="text"
+                       autocomplete="name" placeholder="예: 김하늘" required>
+              </div>
+              <p class="field__msg" id="nameMsg" aria-live="polite"></p>
+            </div>
+
+            <!-- 이메일 -->
+            <div class="field" data-field="email">
+              <label class="field__label" for="email">
+                <span>이메일</span><span class="field__num" aria-hidden="true">02</span>
+              </label>
+              <div class="field__control">
+                <input class="field__input" id="email" name="email" type="email" inputmode="email"
+                       autocomplete="email" placeholder="hello@hyeonsangso.kr" required>
+              </div>
+              <p class="field__msg" id="emailMsg" aria-live="polite"></p>
+            </div>
+
+            <!-- 비밀번호 -->
+            <div class="field" data-field="password">
+              <label class="field__label" for="password">
+                <span>비밀번호</span><span class="field__num" aria-hidden="true">03</span>
+              </label>
+              <div class="field__control">
+                <input class="field__input" id="password" name="password" type="password"
+                       autocomplete="new-password" placeholder="········" aria-describedby="pwRules" required>
+                <button class="pw-toggle" type="button" id="pwToggle" aria-controls="password" aria-pressed="false">보기</button>
+              </div>
+              <ul class="pw-rules" id="pwRules" aria-label="비밀번호 규칙">
+                <li data-rule="len">8자 이상</li>
+                <li data-rule="mix">영문 + 숫자</li>
+                <li data-rule="sym">기호 1개 이상</li>
+              </ul>
+              <p class="field__msg" id="passwordMsg" aria-live="polite"></p>
+            </div>
+
+            <!-- 약관 동의 -->
+            <div class="field field--check" data-field="agree">
+              <label class="check">
+                <input type="checkbox" id="agree" name="agree">
+                <span class="check__box" aria-hidden="true"></span>
+                <span class="check__text">[필수] <a class="link" href="#">이용약관</a>과 <a class="link" href="#">개인정보 처리방침</a>에 동의합니다</span>
+              </label>
+              <p class="field__msg" id="agreeMsg" aria-live="polite"></p>
+            </div>
+
+            <p class="form__feedback" id="formFeedback" role="status" aria-live="polite"></p>
+
+            <button class="submit" type="submit" id="submitBtn">
+              <span class="submit__label" id="submitLabel">가입하고 첫 롤 맡기기</span>
+              <span class="submit__spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- ② 가입 완료: 현상 접수증 -->
+        <section class="ticket" id="ticket" hidden aria-labelledby="ticketTitle">
+          <p class="eyebrow">RECEIVED — 접수 완료</p>
+          <h2 class="ticket__title" id="ticketTitle">가입이 끝났습니다.</h2>
+          <p class="ticket__lede">첫 롤을 들고 오시면 현상비는 저희가 냅니다. 회원번호는 매장 접수 때 말씀해 주세요.</p>
+
+          <dl class="ticket__rows">
+            <div><dt>회원번호</dt><dd class="is-mono" id="ticketNo">HS-24-0000</dd></div>
+            <div><dt>이름</dt><dd id="ticketName">—</dd></div>
+            <div><dt>이메일</dt><dd id="ticketEmail">—</dd></div>
+            <div><dt>발급 크레딧</dt><dd>스캔 12장</dd></div>
+          </dl>
+
+          <div class="ticket__barcode" aria-hidden="true"></div>
+
+          <div class="ticket__actions">
+            <button class="ghost" type="button" id="resetBtn">다른 이메일로 다시 가입</button>
+            <!-- 실서비스로 바꿀 때 이 줄은 지우세요. -->
+            <p class="ticket__demo">DEMO · 실제 서버로 전송되지 않았습니다</p>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
