@@ -1,0 +1,21 @@
+{
+  "name": "01-coding-basic-training",
+  "version": "1.0.0",
+  "description": "coding-test",
+  "keywords": [
+    "coding",
+    "test",
+    "programmers"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "frame-notes"
+  },
+  "license": "ISC",
+  "author": "X",
+  "type": "module",
+  "main": "lv001.js",
+  "scripts": {
+    "test": "coding-basic-training"
+  }
+}
